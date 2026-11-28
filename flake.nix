@@ -101,6 +101,16 @@
       };
 
       beaconPackage = pkgs.buildNpmPackage {
+        doInstallCheck = true;
+        installCheckPhase = ''
+          runHook preInstallCheck
+          (
+            cd "$out/lib/beacon/electron"
+            ${nodejs}/bin/node --input-type=module -e 'import { jwtVerify, createLocalJWKSet } from "jose";'
+          )
+          runHook postInstallCheck
+        '';
+
         pname = "beacon";
         version = "0.7.0";
         src = lib.cleanSource ./.;
@@ -166,9 +176,11 @@
           # Copy standalone server payload
           cp -r .next/standalone $out/lib/beacon/server
 
-          # Copy electron entrypoint
+          # Electron verifies ChatGPT ID tokens outside the standalone Next.js server.
           cp -r electron $out/lib/beacon/electron
           cp package.json $out/lib/beacon/package.json
+          mkdir -p $out/lib/beacon/node_modules
+          cp -rL node_modules/jose $out/lib/beacon/node_modules/jose
 
           cat << EOF > $out/bin/beacon
           #!/usr/bin/env bash
