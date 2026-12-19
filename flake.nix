@@ -40,7 +40,7 @@
       };
 
       # The application and plugin SDK use the same root package-lock.json.
-      rootNpmDepsHash = "sha256-VMeMZXDlNAVLPueFmvD5fkCARhTl3SSjcPbi/oRtLN0=";
+      rootNpmDepsHash = "sha256-cfnQ56LWdJbmdgSmylOfkZA6CivOQdj/nAjk66xkXYc=";
 
       # Hermetically emit type declarations for plugins that declare learnharness-plugin-api
       pluginSdk = pkgs.buildNpmPackage {
@@ -91,15 +91,19 @@
         };
         drawingPad = mkPlugin {
           name = "drawing-pad";
-          hash = "sha256-UV+F94DtHiJPy0mcv75NCTCltdC1mDoReANdzzYKuG8=";
+          hash = "sha256-q0w82niZmMYY21blDGJNpov0Lq+SNAwBQbbzlGIvMuM=";
         };
         codingQuestions = mkPlugin {
           name = "coding-questions";
-          hash = "sha256-P92UdfHo557Ph2LtwY+HsmhVS8sofgH67UwUnMfrzwQ=";
+          hash = "sha256-95Q9fjKMj4Whb2c17xOyFXgJc4rd/eYbA0ALEMHvr0E=";
         };
         richCodeBlocks = mkPlugin {
           name = "rich-code-blocks";
-          hash = "sha256-tNs87f3ECVuT8gHW3bgUskQomA1NkwKMnDkKK10fqeg=";
+          hash = "sha256-gEwEhb25vbkUqsSOJKcgb5479wFNywDYa/gGDCtdCX8=";
+        };
+        sessionNotes = mkPlugin {
+          name = "session-notes";
+          hash = "sha256-W4oppYORePRse7WtIrqWjE17CpvBDW0CyoluqXjavso=";
         };
       };
 
@@ -148,6 +152,7 @@
           cp -r ${corePlugins.drawingPad} core-plugins/drawing-pad
           cp -r ${corePlugins.codingQuestions} core-plugins/coding-questions
           cp -r ${corePlugins.richCodeBlocks} core-plugins/rich-code-blocks
+          cp -r ${corePlugins.sessionNotes} core-plugins/session-notes
           export LH_PREBUILT_CORE_PLUGINS="1"
         '';
 
